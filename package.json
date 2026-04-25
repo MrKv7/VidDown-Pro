@@ -1,0 +1,20 @@
+{
+  "name": "video-downloader-ktec",
+  "version": "1.0.0",
+  "description": "Video Downloader by Ktec Solutions",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'Static site - no build needed'"
+  },
+  "dependencies": {
+    "@distube/ytdl-core": "^4.14.4",
+    "node-fetch": "^2.7.0",
+    "axios": "^1.6.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  },
+  "engines": {
+    "node": "18.x"
+  }
+}

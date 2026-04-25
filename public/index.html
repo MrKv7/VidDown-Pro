@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VidDown Pro - Download YouTube, Facebook & TikTok Videos</title>
+    <meta
+      name="description"
+      content="Download YouTube, Facebook, and TikTok videos for free with full quality. Convert YouTube to MP3. Remove TikTok watermarks."
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>"/>
+  </head>
+  <body>
+    <!-- Animated Background Particles -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+      <div class="header-container">
+        <div class="logo">
+          <div class="logo-icon">
+            <i class="fas fa-play-circle"></i>
+          </div>
+          <div class="logo-text">
+            <span class="logo-main">VidDown</span>
+            <span class="logo-pro">PRO</span>
+          </div>
+        </div>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="#youtube-section" class="nav-link" data-tab="youtube">
+            <i class="fab fa-youtube"></i> YouTube
+          </a>
+          <a href="#facebook-section" class="nav-link" data-tab="facebook">
+            <i class="fab fa-facebook"></i> Facebook
+          </a>
+          <a href="#tiktok-section" class="nav-link" data-tab="tiktok">
+            <i class="fab fa-tiktok"></i> TikTok
+          </a>
+        </nav>
+
+        <!-- Clock & Date -->
+        <div class="header-clock">
+          <div class="clock-time" id="clockTime">--:--:--</div>
+          <div class="clock-date" id="clockDate">--- --, ----</div>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay">
+      <button class="close-mobile-nav" id="closeMobileNav">
+        <i class="fas fa-times"></i>
+      </button>
+      <nav class="mobile-nav-links">
+        <a href="#youtube-section" class="mobile-nav-link" data-tab="youtube">
+          <i class="fab fa-youtube"></i> YouTube
+        </a>
+        <a href="#facebook-section" class="mobile-nav-link" data-tab="facebook">
+          <i class="fab fa-facebook"></i> Facebook
+        </a>
+        <a href="#tiktok-section" class="mobile-nav-link" data-tab="tiktok">
+          <i class="fab fa-tiktok"></i> TikTok
+        </a>
+      </nav>
+      <div class="mobile-clock">
+        <div class="mobile-clock-time" id="mobileClockTime">--:--:--</div>
+        <div class="mobile-clock-date" id="mobileClockDate">--- --, ----</div>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-bolt"></i> Fast & Free Downloads
+        </div>
+        <h1 class="hero-title">
+          Download Any Video
+          <span class="gradient-text">Instantly Free</span>
+        </h1>
+        <p class="hero-subtitle">
+          Download YouTube, Facebook & TikTok videos in full quality. Convert
+          to MP3. Remove watermarks. 100% Free & Fast.
+        </p>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+          <div class="stat-item">
+            <div class="stat-icon youtube-color">
+              <i class="fab fa-youtube"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number">4K</span>
+              <span class="stat-label">Max Quality</span>
+            </div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-icon tiktok-color">
+              <i class="fab fa-tiktok"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number">NO</span>
+              <span class="stat-label">Watermark</span>
+            </div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-icon green-color">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number" id="heroUserCount">500+</span>
+              <span class="stat-label">Total Searches</span>
+            </div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-icon purple-color">
+              <i class="fas fa-music"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number">MP3</span>
+              <span class="stat-label">Convert Free</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Platform Icons -->
+      <div class="floating-icons">
+        <div class="float-icon float-1">
+          <i class="fab fa-youtube"></i>
+        </div>
+        <div class="float-icon float-2">
+          <i class="fab fa-facebook"></i>
+        </div>
+        <div class="float-icon float-3">
+          <i class="fab fa-tiktok"></i>
+        </div>
+        <div class="float-icon float-4">
+          <i class="fas fa-music"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live User Count Banner -->
+    <div class="user-count-banner">
+      <div class="user-count-inner">
+        <div class="pulse-dot"></div>
+        <i class="fas fa-users"></i>
+        <span>Live Users: </span>
+        <strong id="liveUserCount">500</strong>
+        <span>&nbsp;searches completed on VidDown Pro!</span>
+        <i class="fas fa-fire" style="color: #ff6b35; margin-left: 8px"></i>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Platform Tabs -->
+      <div class="platform-tabs-wrapper">
+        <div class="platform-tabs" id="platformTabs">
+          <button class="platform-tab active" data-platform="youtube">
+            <div class="tab-icon youtube-bg">
+              <i class="fab fa-youtube"></i>
+            </div>
+            <div class="tab-text">
+              <span class="tab-title">YouTube</span>
+              <span class="tab-sub">Video & MP3</span>
+            </div>
+          </button>
+          <button class="platform-tab" data-platform="facebook">
+            <div class="tab-icon facebook-bg">
+              <i class="fab fa-facebook"></i>
+            </div>
+            <div class="tab-text">
+              <span class="tab-title">Facebook</span>
+              <span class="tab-sub">HD Videos</span>
+            </div>
+          </button>
+          <button class="platform-tab" data-platform="tiktok">
+            <div class="tab-icon tiktok-bg">
+              <i class="fab fa-tiktok"></i>
+            </div>
+            <div class="tab-text">
+              <span class="tab-title">TikTok</span>
+              <span class="tab-sub">No Watermark</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- YouTube Section -->
+      <section class="downloader-section active" id="youtube-section">
+        <div class="section-header">
+          <div class="section-icon youtube-gradient">
+            <i class="fab fa-youtube"></i>
+          </div>
+          <div>
+            <h2 class="section-title">YouTube Downloader</h2>
+            <p class="section-subtitle">
+              Download videos in 4K, 1080p, 720p or convert to MP3
+            </p>
+          </div>
+        </div>
+
+        <div class="input-card">
+          <div class="input-wrapper">
+            <div class="input-icon youtube-color">
+              <i class="fab fa-youtube"></i>
+            </div>
+            <input
+              type="url"
+              id="youtubeUrl"
+              class="url-input"
+              placeholder="Paste YouTube video URL here... (e.g. https://youtube.com/watch?v=...)"
+              autocomplete="off"
+            />
+            <button
+              class="paste-btn"
+              id="youtubePasteBtn"
+              title="Paste from clipboard"
+            >
+              <i class="fas fa-paste"></i>
+            </button>
+            <button
+              class="search-btn youtube-btn"
+              id="youtubeSearchBtn"
+              onclick="searchYouTube()"
+            >
+              <i class="fas fa-search"></i>
+              <span>Get Video</span>
+            </button>
+          </div>
+          <div class="input-hints">
+            <span class="hint"
+              ><i class="fas fa-check-circle"></i> youtube.com/watch?v=</span
+            >
+            <span class="hint"><i class="fas fa-check-circle"></i> youtu.be/</span>
+            <span class="hint"
+              ><i class="fas fa-check-circle"></i> youtube.com/shorts/</span
+            >
+          </div>
+        </div>
+
+        <!-- YouTube Loading -->
+        <div class="loading-container" id="youtubeLoading" style="display: none">
+          <div class="loader youtube-loader">
+            <div class="loader-ring"></div>
+            <div class="loader-icon"><i class="fab fa-youtube"></i></div>
+          </div>
+          <p class="loading-text">Fetching video information...</p>
+          <div class="loading-steps">
+            <div class="step active" id="step1">
+              <i class="fas fa-link"></i> Connecting
+            </div>
+            <div class="step" id="step2">
+              <i class="fas fa-search"></i> Analyzing
+            </div>
+            <div class="step" id="step3">
+              <i class="fas fa-download"></i> Preparing
+            </div>
+          </div>
+        </div>
+
+        <!-- YouTube Error -->
+        <div class="error-container" id="youtubeError" style="display: none">
+          <div class="error-icon"><i class="fas fa-exclamation-triangle"></i></div>
+          <div class="error-content">
+            <h3>Oops! Something went wrong</h3>
+            <p id="youtubeErrorMsg">Failed to fetch video info.</p>
+          </div>
+          <button class="retry-btn" onclick="searchYouTube()">
+            <i class="fas fa-redo"></i> Retry
+          </button>
+        </div>
+
+        <!-- YouTube Result -->
+        <div class="result-container" id="youtubeResult" style="display: none">
+          <!-- Video Preview Card -->
+          <div class="video-preview-card">
+            <div class="video-thumbnail-wrapper">
+              <img
+                id="ytThumbnail"
+                src=""
+                alt="Video Thumbnail"
+                class="video-thumbnail"
+              />
+              <div class="thumbnail-overlay">
+                <div class="play-btn-overlay">
+                  <i class="fas fa-play"></i>
+                </div>
+              </div>
+              <div class="platform-badge youtube-badge">
+                <i class="fab fa-youtube"></i> YouTube
+              </div>
+              <div class="duration-badge" id="ytDuration">0:00</div>
+            </div>
+            <div class="video-info">
+              <h3 class="video-title" id="ytTitle">Video Title</h3>
+              <div class="video-meta-grid">
+                <div class="meta-item">
+                  <i class="fas fa-user"></i>
+                  <span id="ytAuthor">Channel Name</span>
+                </div>
+                <div class="meta-item">
+                  <i class="fas fa-eye"></i>
+                  <span id="ytViews">0 views</span>
+                </div>
+                <div class="meta-item">
+                  <i class="fas fa-calendar"></i>
+                  <span id="ytDate">Date</span>
+                </div>
+                <div class="meta-item">
+                  <i class="fas fa-clock"></i>
+                  <span id="ytDurationMeta">Duration</span>
+                </div>
+              </div>
+              <div class="video-description-wrapper">
+                <p class="video-description" id="ytDescription"></p>
+                <button class="show-more-btn" id="ytShowMore" onclick="toggleDescription('yt')">Show More</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Download Options -->
+          <div class="download-section">
+            <div class="download-tabs">
+              <button
+                class="download-tab active"
+                id="videoTabBtn"
+                onclick="switchDownloadTab('video')"
+              >
+                <i class="fas fa-video"></i> Video Download
+              </button>
+              <button
+                class="download-tab"
+                id="audioTabBtn"
+                onclick="switchDownloadTab('audio')"
+              >
+                <i class="fas fa-music"></i> MP3 Convert
+              </button>
+            </div>
+
+            <!-- Video Formats -->
+            <div class="format-grid" id="videoFormats">
+              <div class="format-grid-header">
+                <h4><i class="fas fa-video"></i> Select Video Quality</h4>
+                <span class="format-count" id="formatCount">0 formats</span>
+              </div>
+              <div class="formats-list" id="ytVideoFormats"></div>
+            </div>
+
+            <!-- Audio Formats -->
+            <div class="format-grid" id="audioFormats" style="display: none">
+              <div class="format-grid-header">
+                <h4><i class="fas fa-music"></i> Select Audio Quality</h4>
+                <span class="format-subtitle">Convert to MP3</span>
+              </div>
+              <div class="formats-list" id="ytAudioFormats"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Facebook Section -->
+      <section class="downloader-section" id="facebook-section">
+        <div class="section-header">
+          <div class="section-icon facebook-gradient">
+            <i class="fab fa-facebook"></i>
+          </div>
+          <div>
+            <h2 class="section-title">Facebook Downloader</h2>
+            <p class="section-subtitle">
+              Download Facebook videos in HD & SD quality
+            </p>
+          </div>
+        </div>
+
+        <div class="input-card">
+          <div class="input-wrapper">
+            <div class="input-icon facebook-color">
+              <i class="fab fa-facebook"></i>
+            </div>
+            <input
+              type="url"
+              id="facebookUrl"
+              class="url-input"
+              placeholder="Paste Facebook video URL here..."
+              autocomplete="off"
+            />
+            <button
+              class="paste-btn"
+              id="facebookPasteBtn"
+              title="Paste from clipboard"
+            >
+              <i class="fas fa-paste"></i>
+            </button>
+            <button
+              class="search-btn facebook-btn"
+              id="facebookSearchBtn"
+              onclick="searchFacebook()"
+            >
+              <i class="fas fa-search"></i>
+              <span>Get Video</span>
+            </button>
+          </div>
+          <div class="input-hints">
+            <span class="hint"
+              ><i class="fas fa-check-circle"></i> facebook.com/videos/</span
+            >
+            <span class="hint"
+              ><i class="fas fa-check-circle"></i> facebook.com/watch/</span
+            >
+            <span class="hint"><i class="fas fa-check-circle"></i> fb.watch/</span>
+            <span class="hint"
+              ><i class="fas fa-check-circle"></i> facebook.com/reel/</span
+            >
+          </div>
+        </div>
+
+        <!-- Facebook Loading -->
+        <div class="loading-container" id="facebookLoading" style="display: none">
+          <div class="loader facebook-loader">
+            <div class="loader-ring"></div>
+            <div class="loader-icon"><i class="fab fa-facebook"></i></div>
+          </div>
+          <p class="loading-text">Fetching Facebook video...</p>
+        </div>
+
+        <!-- Facebook Error -->
+        <div class="error-container" id="facebookError" style="display: none">
+          <div class="error-icon"><i class="fas fa-exclamation-triangle"></i></div>
+          <div class="error-content">
+            <h3>Oops! Something went wrong</h3>
+            <p id="facebookErrorMsg">Failed to fetch video info.</p>
+          </div>
+          <button class="retry-btn" onclick="searchFacebook()">
+            <i class="fas fa-redo"></i> Retry
+          </button>
+        </div>
+
+        <!-- Facebook Result -->
+        <div class="result-container" id="facebookResult" style="display: none">
+          <div class="video-preview-card">
+            <div class="video-thumbnail-wrapper">
+              <img
+                id="fbThumbnail"
+                src=""
+                alt="Video Thumbnail"
+                class="video-thumbnail"
+                onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22225%22><rect fill=%22%231877f2%22 width=%22400%22 height=%22225%22/><text fill=%22white%22 font-size=%2240%22 x=%22200%22 y=%22120%22 text-anchor=%22middle%22>📘</text></svg>'"
+              />
+              <div class="platform-badge facebook-badge">
+                <i class="fab fa-facebook"></i> Facebook
+              </div>
+            </div>
+            <div class="video-info">
+              <h3 class="video-title" id="fbTitle">Facebook Video</h3>
+              <div class="video-meta-grid">
+                <div class="meta-item">
+                  <i class="fas fa-user"></i>
+                  <span id="fbAuthor">Author</span>
+                </div>
+              </div>
+              <p class="video-description" id="fbDescription"></p>
+            </div>
+          </div>
+
+          <div class="download-section">
+            <div class="download-section-header">
+              <h4><i class="fas fa-download"></i> Download Options</h4>
+            </div>
+            <div class="fb-download-options" id="fbDownloadOptions"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TikTok Section -->
+      <section class="downloader-section" id="tiktok-section">
+        <div class="section-header">
+          <div class="section-icon tiktok-gradient">
+            <i class="fab fa-tiktok"></i>
+          </div>
+          <div>
+            <h2 class="section-title">TikTok Downloader</h2>
+            <p class="section-subtitle">
+              Download TikTok videos without watermark
+            </p>
+          </div>
+        </div>
+
+        <div class="input-card">
+          <div class="input-wrapper">
+            <div class="input-icon tiktok-color">
+              <i class="fab fa-tiktok"></i>
+            </div>
+            <input
+              type="url"
+              id="tiktokUrl"
+              class="url-input"
+              placeholder="Paste TikTok video URL here..."
+              autocomplete="off"
+            />
+            <button
+              class="paste-btn"
+              id="tiktokPasteBtn"
+              title="Paste from clipboard"
+            >
+              <i class="fas fa-paste"></i>
+            </button>
+            <button
+              class="search-btn tiktok-btn"
+              id="tiktokSearchBtn"
+              onclick="searchTikTok()"
+            >
+              <i class="fas fa-search"></i>
+              <span>Get Video</span>
+            </button>
+          </div>
+          <div class="input-hints">
+            <span class="hint"
+              ><i class="fas fa-check-circle"></i> tiktok.com/@user/video/</span
+            >
+            <span class="hint"
+              ><i class="fas fa-check-circle"></i> vm.tiktok.com/</span
+            >
+          </div>
+        </div>
+
+        <!-- No Watermark Badge -->
+        <div class="feature-badge-row">
+          <div class="feature-badge">
+            <i class="fas fa-shield-alt"></i> No Watermark Guaranteed
+          </div>
+          <div class="feature-badge">
+            <i class="fas fa-bolt"></i> HD Quality
+          </div>
+          <div class="feature-badge">
+            <i class="fas fa-music"></i> Audio Extract
+          </div>
+        </div>
+
+        <!-- TikTok Loading -->
+        <div class="loading-container" id="tiktokLoading" style="display: none">
+          <div class="loader tiktok-loader">
+            <div class="loader-ring"></div>
+            <div class="loader-icon"><i class="fab fa-tiktok"></i></div>
+          </div>
+          <p class="loading-text">Removing watermark & fetching video...</p>
+        </div>
+
+        <!-- TikTok Error -->
+        <div class="error-container" id="tiktokError" style="display: none">
+          <div class="error-icon"><i class="fas fa-exclamation-triangle"></i></div>
+          <div class="error-content">
+            <h3>Oops! Something went wrong</h3>
+            <p id="tiktokErrorMsg">Failed to fetch video info.</p>
+          </div>
+          <button class="retry-btn" onclick="searchTikTok()">
+            <i class="fas fa-redo"></i> Retry
+          </button>
+        </div>
+
+        <!-- TikTok Result -->
+        <div class="result-container" id="tiktokResult" style="display: none">
+          <div class="video-preview-card tiktok-card">
+            <div class="video-thumbnail-wrapper tiktok-thumb-wrapper">
+              <img
+                id="ttThumbnail"
+                src=""
+                alt="TikTok Thumbnail"
+                class="video-thumbnail"
+              />
+              <div class="thumbnail-overlay">
+                <div class="play-btn-overlay tiktok-play">
+                  <i class="fas fa-play"></i>
+                </div>
+              </div>
+              <div class="platform-badge tiktok-badge">
+                <i class="fab fa-tiktok"></i> TikTok
+              </div>
+              <div class="duration-badge" id="ttDuration">0:00</div>
+              <div class="no-watermark-badge">
+                <i class="fas fa-shield-alt"></i> No Watermark
+              </div>
+            </div>
+            <div class="video-info">
+              <!-- Author info -->
+              <div class="tiktok-author-row">
+                <img id="ttAuthorAvatar" src="" alt="Author" class="author-avatar" onerror="this.style.display='none'" />
+                <div class="author-info">
+                  <span class="author-name" id="ttAuthor">@username</span>
+                  <span class="author-id" id="ttAuthorId">TikTok Creator</span>
+                </div>
+              </div>
+
+              <h3 class="video-title" id="ttTitle">TikTok Video</h3>
+
+              <!-- TikTok Stats -->
+              <div class="tiktok-stats">
+                <div class="tt-stat">
+                  <i class="fas fa-play"></i>
+                  <span id="ttPlays">0</span>
+                  <label>Plays</label>
+                </div>
+                <div class="tt-stat">
+                  <i class="fas fa-heart"></i>
+                  <span id="ttLikes">0</span>
+                  <label>Likes</label>
+                </div>
+                <div class="tt-stat">
+                  <i class="fas fa-comment"></i>
+                  <span id="ttComments">0</span>
+                  <label>Comments</label>
+                </div>
+                <div class="tt-stat">
+                  <i class="fas fa-share"></i>
+                  <span id="ttShares">0</span>
+                  <label>Shares</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TikTok Download Options -->
+          <div class="download-section">
+            <div class="download-section-header">
+              <h4>
+                <i class="fas fa-download"></i> Download Options
+                <span class="no-wm-text"
+                  ><i class="fas fa-shield-alt"></i> Watermark Free</span
+                >
+              </h4>
+            </div>
+            <div class="tt-download-options" id="ttDownloadOptions"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Features Section -->
+    <section class="features-section">
+      <div class="features-container">
+        <h2 class="features-title">Why Choose VidDown Pro?</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-card-icon" style="background: linear-gradient(135deg, #ff0000, #cc0000)">
+              <i class="fas fa-tachometer-alt"></i>
+            </div>
+            <h3>Lightning Fast</h3>
+            <p>Download videos at maximum speed with our optimized servers</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-card-icon" style="background: linear-gradient(135deg, #00b09b, #96c93d)">
+              <i class="fas fa-infinity"></i>
+            </div>
+            <h3>100% Free</h3>
+            <p>No hidden charges, no subscription. Completely free forever</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-card-icon" style="background: linear-gradient(135deg, #667eea, #764ba2)">
+              <i class="fas fa-hd-video" style="font-size:1.2rem">4K</i>
+            </div>
+            <h3>Full Quality</h3>
+            <p>Download in original quality up to 4K resolution</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-card-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c)">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>No Watermark</h3>
+            <p>TikTok videos downloaded completely watermark-free</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-card-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe)">
+              <i class="fas fa-music"></i>
+            </div>
+            <h3>MP3 Convert</h3>
+            <p>Convert any YouTube video to high-quality MP3 audio</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-card-icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7)">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h3>Mobile Ready</h3>
+            <p>Works perfectly on all devices - phone, tablet, desktop</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <div class="footer-logo">
+              <i class="fas fa-play-circle"></i>
+              <span>VidDown <strong>PRO</strong></span>
+            </div>
+            <p class="footer-brand-desc">
+              The fastest and most reliable video downloader for YouTube,
+              Facebook, and TikTok.
+            </p>
+            <div class="footer-clock-widget">
+              <div class="footer-clock-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div class="footer-clock-info">
+                <div class="footer-clock-time" id="footerClockTime">--:--:--</div>
+                <div class="footer-clock-date" id="footerClockDate">--/--/----</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-stats-widget">
+            <div class="footer-stats-title">
+              <i class="fas fa-chart-line"></i> Live Statistics
+            </div>
+            <div class="footer-stat-row">
+              <span><i class="fas fa-users"></i> Total Searches</span>
+              <strong id="footerUserCount">500</strong>
+            </div>
+            <div class="footer-stat-row">
+              <span><i class="fab fa-youtube"></i> YouTube</span>
+              <strong>Supported</strong>
+            </div>
+            <div class="footer-stat-row">
+              <span><i class="fab fa-facebook"></i> Facebook</span>
+              <strong>Supported</strong>
+            </div>
+            <div class="footer-stat-row">
+              <span><i class="fab fa-tiktok"></i> TikTok</span>
+              <strong>No Watermark</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-credits">
+          <div class="credits-card">
+            <div class="credits-badge">
+              <i class="fas fa-code"></i>
+            </div>
+            <div class="credits-info">
+              <p class="credits-developed">Developed with <i class="fas fa-heart" style="color:#ff4757"></i> by</p>
+              <p class="credits-name">
+                <strong>Ktec Solutions</strong>
+              </p>
+              <p class="credits-developer">
+                <i class="fas fa-user-tie"></i>
+                <span>Kavindu Nilanga Lyr</span>
+              </p>
+            </div>
+          </div>
+          <p class="footer-copyright">
+            &copy; <span id="footerYear">2024</span> VidDown Pro · Powered by Ktec Solutions ·
+            All Rights Reserved
+          </p>
+          <p class="footer-disclaimer">
+            ⚠️ This tool is for personal use only. Please respect copyright
+            laws and the terms of service of each platform.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()">
+      <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
