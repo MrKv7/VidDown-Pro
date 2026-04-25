@@ -1,13 +1,14 @@
 {
   "name": "video-downloader-ktec",
   "version": "1.0.0",
-  "description": "Video Downloader by Ktec Solutions",
+  "description": "Video Downloader by Ktec Solutions - Kavindu Nilanga Lyr",
   "scripts": {
     "dev": "netlify dev",
-    "build": "echo 'Static site - no build needed'"
+    "build": "echo 'Static site ready'"
   },
   "dependencies": {
     "@distube/ytdl-core": "^4.14.4",
+    "youtubei.js": "^9.2.0",
     "node-fetch": "^2.7.0",
     "axios": "^1.6.0"
   },
